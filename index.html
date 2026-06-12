@@ -203,12 +203,12 @@
   }
   body.ready #minimapWrap{opacity:1}
   #minimap{
-    width:110px;height:110px;border-radius:50%;
+    width:150px;height:150px;border-radius:50%;
     border:1px solid rgba(150,185,255,.38);
     background:rgba(6,9,20,.65);
     box-shadow:0 6px 30px rgba(0,0,0,.5),inset 0 0 26px rgba(90,130,220,.1);
   }
-  #minimapWrap span{font-size:11.5px;letter-spacing:.3em;color:rgba(228,238,255,.85);text-shadow:0 1px 6px rgba(0,0,0,.8)}
+  #minimapWrap span{font-size:12.5px;letter-spacing:.3em;color:rgba(228,238,255,.85);text-shadow:0 1px 6px rgba(0,0,0,.8)}
 
   /* ── 縮放按鈕 ─────────────────────────── */
   #zoomCtl{
@@ -345,7 +345,7 @@
 </div>
 
 <div id="minimapWrap">
-  <canvas id="minimap" width="220" height="220"></canvas>
+  <canvas id="minimap" width="300" height="300"></canvas>
   <span>你在這裡</span>
 </div>
 
@@ -1849,9 +1849,10 @@ $('scaleBtn').addEventListener('click', e => {
 
 /* ════════════════ 小地圖 ════════════════ */
 const mm = $('minimap'), mg = mm.getContext('2d');
-const mmBase = document.createElement('canvas'); mmBase.width = mmBase.height = 220;
+const mmBase = document.createElement('canvas'); mmBase.width = mmBase.height = 300;
 {
   const g = mmBase.getContext('2d'), cx = 110, sc = 96 / (R + 2);
+  g.setTransform(300 / 220, 0, 0, 300 / 220, 0, 0);
   const grad = g.createRadialGradient(cx, cx, 0, cx, cx, 42);
   grad.addColorStop(0, 'rgba(255,224,170,.9)');
   grad.addColorStop(.4, 'rgba(165,165,255,.3)');
@@ -1886,8 +1887,9 @@ const mmBase = document.createElement('canvas'); mmBase.width = mmBase.height = 
 }
 const _mv = new THREE.Vector3();
 function drawMinimap(t){
+  mg.setTransform(300 / 220, 0, 0, 300 / 220, 0, 0);
   mg.clearRect(0, 0, 220, 220);
-  mg.drawImage(mmBase, 0, 0);
+  mg.drawImage(mmBase, 0, 0, 220, 220);
   const cx = 110, sc = 96 / (R + 2);
   /* 太陽位置 */
   mg.fillStyle = 'rgba(255,240,200,.95)';
