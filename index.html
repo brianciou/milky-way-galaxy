@@ -4,6 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>銀河系 — 我們的家 | The Milky Way</title>
+<meta name="description" content="互動式 3D 銀河系導覽：俯瞰十萬光年的旋臂、認識銀河結構、拜訪獵戶座大星雲與昴宿星團，最後沿著 2.6 萬光年的路飛回地球。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="銀河系 — 我們的家 | The Milky Way">
+<meta property="og:description" content="互動式 3D 銀河系導覽：俯瞰十萬光年的旋臂、認識銀河結構、拜訪著名深空天體，最後飛回地球。">
+<meta property="og:url" content="https://brianciou.github.io/milky-way-galaxy/">
+<meta property="og:image" content="https://brianciou.github.io/milky-way-galaxy/og.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="銀河系 — 我們的家 | The Milky Way">
+<meta name="twitter:description" content="互動式 3D 銀河系導覽：俯瞰十萬光年的旋臂，認識我們的銀河，然後飛回家。">
+<meta name="twitter:image" content="https://brianciou.github.io/milky-way-galaxy/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -666,7 +678,7 @@ const texReticle = canvasTex(256, (g, s) => {
 
 /* ════════════════ 渲染器・相機・後處理 ════════════════ */
 const canvas = document.getElementById('scene');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile, powerPreference: 'high-performance' });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile, powerPreference: 'high-performance', preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1942,6 +1954,7 @@ function animate(){
     sunBody.rotation.y += dt * .018;
   }
   updateLabels();
+  if (window.__recTick) window.__recTick();
   if (scaleThickG) scaleThickG.visible = !isTopDown;
   for (const tr of armTrails){
     if (tr.visible) tr.children[1].material.opacity = .85 + .15 * Math.sin(tAcc * 2.6);
@@ -1990,6 +2003,119 @@ $('zoomOut').addEventListener('click', () => zoomBy(1.5));
 $('langZh').addEventListener('click', () => { if (LANG !== 'zh'){ LANG = 'zh'; applyLang(); } });
 $('langEn').addEventListener('click', () => { if (LANG !== 'en'){ LANG = 'en'; applyLang(); } });
 applyLang();
+
+/* ════════ 開發用：社群短片合成錄影器（網址加 ?rec=1 啟用） ════════ */
+if (new URLSearchParams(location.search).has('rec')){
+  const OVR = '#titlebar,#modes,#tools,#langBtn,#zoomCtl,#minimapWrap{opacity:1!important}' +
+    '*{transition:none!important;animation:none!important}' +
+    '.lbl{background:rgba(7,11,24,.82)!important}' +
+    '#card{background:rgba(10,15,32,.95)!important}' +
+    '#modes,#langBtn,.tool-btn,#zoomCtl button{background:rgba(10,15,32,.85)!important}';
+  function recBuildSVG(){
+    const w = innerWidth, h = innerHeight;
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'position:relative;width:' + w + 'px;height:' + h + 'px;color:#dfe7ff;font-family:"Noto Sans TC","PingFang TC",sans-serif;';
+    for (const id of ['titlebar', 'labels', 'caption', 'card', 'modes', 'tools', 'langBtn', 'zoomCtl', 'minimapWrap', 'journeyExit']){
+      const el = document.getElementById(id);
+      if (el) wrap.appendChild(el.cloneNode(true));
+    }
+    for (const cid of ['minimap', 'cardMap']){
+      const orig = document.getElementById(cid), cl = wrap.querySelector('#' + cid);
+      if (orig && cl){
+        const im = document.createElement('img');
+        im.id = cid; im.src = orig.toDataURL();
+        cl.parentNode.replaceChild(im, cl);
+      }
+    }
+    const styleText = document.querySelector('style').textContent;
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + (w * 2) + '" height="' + (h * 2) + '">' +
+      '<foreignObject width="100%" height="100%">' +
+      '<div xmlns="http://www.w3.org/1999/xhtml" style="transform:scale(2);transform-origin:0 0;width:' + w + 'px;height:' + h + 'px">' +
+      '<style>' + styleText + OVR + '</style>' +
+      new XMLSerializer().serializeToString(wrap) +
+      '</div></foreignObject></svg>';
+  }
+  window.__startDemo = function(){
+    const sceneCv = document.getElementById('scene');
+    const pump = new MediaRecorder(sceneCv.captureStream(30), { mimeType: 'video/webm;codecs=vp8', videoBitsPerSecond: 10000 });
+    pump.start(1000);
+    const out = document.createElement('canvas');
+    out.width = innerWidth * 2; out.height = innerHeight * 2;
+    const ctx = out.getContext('2d');
+    const stream = out.captureStream(0);
+    const vtrack = stream.getVideoTracks()[0];
+    const rec = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9', videoBitsPerSecond: 12000000 });
+    const chunks = [];
+    rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    rec.onstop = () => {
+      const blob = new Blob(chunks, { type: 'video/webm' });
+      fetch('/__save?name=demo-social.webm', { method: 'POST', body: blob })
+        .then(r => r.json()).then(j => { window.__recState = 'saved:' + j.bytes; })
+        .catch(e => { window.__recState = 'error:' + e; });
+    };
+    let overlay = null, busy = false, frames = 0, lastOv = 0;
+    async function refreshOverlay(){
+      if (busy) return;
+      busy = true;
+      try {
+        const im = new Image();
+        await new Promise((res, rej) => {
+          im.onload = res; im.onerror = rej;
+          im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(recBuildSVG());
+        });
+        overlay = im;
+      } catch (e){}
+      busy = false;
+    }
+    /* 20 秒編排：俯視旋入 → 天體景點 → 點選昴宿星團 → 環繞 → 拉回全景 */
+    let drift = false, glide = null;
+    function glideTo(px, py, pz, dur, t0){ glide = { p0: camera.position.clone(), px, py, pz, dur, t0 }; }
+    const m45 = OBJECTS.find(o => o.id === 'm45');
+    const start = performance.now();
+    const acts = [
+      [.05, () => { controls.enabled = false; camera.position.set(0, 46, .01); controls.target.set(0, 0, 0); camera.lookAt(0, 0, 0); spinTarget = .016; }],
+      [.3, () => glideTo(7, 29, 15, 3100, performance.now())],
+      [3.6, () => setMode('objects')],
+      [8.4, () => focusObject(m45)],
+      [12.2, () => { drift = true; }],
+      [14.8, () => { drift = false; card.classList.remove('show'); setHighlight(null); selectLabel(null); hideSel(); }],
+      [15.2, () => { controls.enabled = false; glideTo(0, 44, .01, 4400, performance.now()); }],
+      [19.9, () => { window.__recTick = null; try { pump.stop(); } catch(e){} rec.stop(); controls.enabled = true; }],
+    ];
+    let ai = 0;
+    window.__recState = 'recording';
+    window.__recTick = () => {
+      const t = (performance.now() - start) / 1000;
+      while (ai < acts.length && t >= acts[ai][0]){ try { acts[ai][1](); } catch (e){} ai++; }
+      if (glide){
+        const k = Math.min(1, (performance.now() - glide.t0) / glide.dur);
+        const e2 = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        camera.position.set(
+          glide.p0.x + (glide.px - glide.p0.x) * e2,
+          glide.p0.y + (glide.py - glide.p0.y) * e2,
+          glide.p0.z + (glide.pz - glide.p0.z) * e2);
+        controls.target.set(0, 0, 0);
+        camera.lookAt(0, 0, 0);
+        if (k >= 1) glide = null;
+      }
+      if (drift){
+        const tg = controls.target, pp = camera.position;
+        const dx = pp.x - tg.x, dz = pp.z - tg.z, a = .0013;
+        pp.x = tg.x + dx * Math.cos(a) - dz * Math.sin(a);
+        pp.z = tg.z + dx * Math.sin(a) + dz * Math.cos(a);
+        camera.lookAt(tg);
+      }
+      if (performance.now() - lastOv > 120){ lastOv = performance.now(); refreshOverlay(); }
+      ctx.drawImage(sceneCv, 0, 0, out.width, out.height);
+      if (overlay) ctx.drawImage(overlay, 0, 0);
+      vtrack.requestFrame();
+      frames++;
+      window.__frames = frames;
+    };
+    rec.start(250);
+    return 'demo started';
+  };
+}
 
 /* 開發用掛鉤（不影響一般使用） */
 window.__dev = { camera, controls, setScene, HIGHLIGHT, galaxy, get solar(){ return solarScene; }, get gal(){ return galaxyScene; } };
