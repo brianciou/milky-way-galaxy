@@ -88,7 +88,7 @@
 
   /* ── 右上工具 ─────────────────────────── */
   #tools{
-    position:fixed;top:calc(82px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:30;
+    position:fixed;top:calc(72px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:30;
     display:flex;gap:8px;align-items:center;
     opacity:0;transition:opacity 1.5s ease 1.8s;
   }
@@ -208,7 +208,7 @@
 
   /* ── 縮放按鈕 ─────────────────────────── */
   #zoomCtl{
-    position:fixed;left:14px;top:calc(84px + env(safe-area-inset-top));z-index:30;
+    position:fixed;left:14px;top:calc(74px + env(safe-area-inset-top));z-index:30;
     display:flex;gap:2px;
     opacity:0;transition:opacity 1.5s ease 2.2s;
   }
@@ -225,7 +225,7 @@
 
   /* ── 語言切換 ─────────────────────────── */
   #langBtn{
-    position:fixed;right:14px;top:calc(88px + env(safe-area-inset-top));z-index:30;
+    position:fixed;right:14px;top:calc(78px + env(safe-area-inset-top));z-index:30;
     display:flex;border-radius:999px;overflow:hidden;
     background:var(--glass);border:1px solid var(--glass-border);
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
@@ -247,7 +247,7 @@
 
   /* ── 旅程結束按鈕 ─────────────────────── */
   #journeyExit{
-    position:fixed;top:calc(82px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+    position:fixed;top:calc(72px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
     z-index:35;display:none;
   }
   #journeyExit.show{display:block}
