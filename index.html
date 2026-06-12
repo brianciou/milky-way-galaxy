@@ -17,6 +17,7 @@
     --glow:rgba(120,170,255,.35);
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  button:focus{outline:none}
   html,body{width:100%;height:100%;overflow:hidden;background:#04050d}
   body{
     font-family:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
@@ -87,7 +88,7 @@
 
   /* ── 右上工具 ─────────────────────────── */
   #tools{
-    position:fixed;top:calc(62px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:30;
+    position:fixed;top:calc(82px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:30;
     display:flex;gap:8px;align-items:center;
     opacity:0;transition:opacity 1.5s ease 1.8s;
   }
@@ -103,15 +104,10 @@
     padding:8px 14px;border-radius:999px;transition:all .3s ease;
   }
   .tool-btn:hover{color:var(--ink);border-color:rgba(160,195,255,.4)}
-  .tool-btn .dot{
-    width:8px;height:8px;border-radius:50%;
-    background:rgba(160,195,255,.5);transition:all .3s ease;
-  }
   .tool-btn.on{
     color:#0a1226;background:linear-gradient(135deg,#cfe2ff,#9cc4ff);
     border-color:transparent;box-shadow:0 0 22px rgba(130,175,255,.55);font-weight:500;
   }
-  .tool-btn.on .dot{background:#0a1226;box-shadow:none}
 
   /* ── 字幕 ─────────────────────────────── */
   #caption{
@@ -191,9 +187,9 @@
   #card .fact{
     margin-top:14px;padding:12px 14px;border-radius:12px;
     background:rgba(120,170,255,.07);border:1px solid rgba(140,180,255,.14);
-    font-size:13.5px;line-height:1.9;color:rgba(214,228,255,.88);
+    font-size:14.5px;line-height:1.9;color:rgba(216,229,255,.9);
   }
-  #card .fact b{color:#cfe3ff;font-weight:500;display:block;margin-bottom:5px;letter-spacing:.2em;font-size:12px}
+  #card .fact b{color:#cfe3ff;font-weight:500;display:block;margin-bottom:6px;letter-spacing:.2em;font-size:13px}
 
   /* ── 小地圖 ───────────────────────────── */
   #minimapWrap{
@@ -212,7 +208,7 @@
 
   /* ── 縮放按鈕 ─────────────────────────── */
   #zoomCtl{
-    position:fixed;left:14px;top:calc(64px + env(safe-area-inset-top));z-index:30;
+    position:fixed;left:14px;top:calc(84px + env(safe-area-inset-top));z-index:30;
     display:flex;gap:2px;
     opacity:0;transition:opacity 1.5s ease 2.2s;
   }
@@ -229,7 +225,7 @@
 
   /* ── 語言切換 ─────────────────────────── */
   #langBtn{
-    position:fixed;right:14px;top:calc(66px + env(safe-area-inset-top));z-index:30;
+    position:fixed;right:14px;top:calc(88px + env(safe-area-inset-top));z-index:30;
     display:flex;border-radius:999px;overflow:hidden;
     background:var(--glass);border:1px solid var(--glass-border);
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
@@ -251,7 +247,7 @@
 
   /* ── 旅程結束按鈕 ─────────────────────── */
   #journeyExit{
-    position:fixed;top:calc(60px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+    position:fixed;top:calc(82px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
     z-index:35;display:none;
   }
   #journeyExit.show{display:block}
@@ -317,7 +313,7 @@
 </div>
 
 <div id="tools">
-  <button class="tool-btn" id="scaleBtn"><span class="dot"></span>顯示尺度標示</button>
+  <button class="tool-btn" id="scaleBtn">顯示尺度標示</button>
 </div>
 <div id="langBtn"><button id="langZh" class="on">中</button><button id="langEn">EN</button></div>
 
@@ -485,37 +481,37 @@ const STRUCTURES = [
 /* ════════════════ 天體景點資料 ════════════════ */
 const OBJECTS = [
   { id:'m42', off:[0,36], name:'獵戶座大星雲', en:'Orion Nebula · M42', kind:'nebula', hue:'#ff7a9a',
-    pos:sp.clone().add(V3(-1.5, -.2, -1.25)), kicker:'發射星雲 ・ 距離 1,344 光年',
+    pos:sp.clone().add(V3(-1.5, -.2, -1.25)), kicker:'發射星雲 ・ 距離地球 1,344 光年',
     title:'夜空中最壯麗的恆星育嬰室',
     desc:'在獵戶座腰帶下方、肉眼就能看見的一團朦朧光暈，其實是一座正在誕生數千顆恆星的巨大產房。熾熱的新生恆星，把整片氣體雲點亮成粉紅與青色交織的光。',
     fact:'星雲中心有一群名為「獵戶四邊形」的年輕恆星，年齡只有數十萬歲——以恆星的標準來說，根本還是新生兒。' },
   { id:'m45', off:[64,-28], name:'昴宿星團・七姊妹', en:'Pleiades · M45', kind:'cluster', hue:'#9fc8ff',
-    pos:sp.clone().add(V3(.8, .22, -1.0)), kicker:'疏散星團 ・ 距離 444 光年',
+    pos:sp.clone().add(V3(.8, .22, -1.0)), kicker:'疏散星團 ・ 距離地球 444 光年',
     title:'冬夜裡最美的一小撮藍寶石',
     desc:'七顆（其實有上千顆）年輕的藍白色恆星，被一層淡淡的藍色星塵輕紗包裹。從古希臘神話到日本的「昴」（Subaru），全世界的文明都為它著迷。',
     fact:'那層夢幻的藍色霧紗並不是它們誕生時的雲氣——只是星團恰好路過一片星際塵埃，星光被塵埃散射成了藍色。' },
   { id:'sirius', off:[74,28], name:'天狼星', en:'Sirius', kind:'star', hue:'#cfe4ff',
-    pos:sp.clone().add(V3(.35, .07, .3)), kicker:'恆星 ・ 距離 8.6 光年',
+    pos:sp.clone().add(V3(.35, .07, .3)), kicker:'恆星 ・ 距離地球 8.6 光年',
     title:'整個夜空最亮的那顆星',
     desc:'天狼星是地球夜空中最亮的恆星——一顆比太陽更大、更熱的藍白色恆星。古埃及人觀察它在黎明升起，預測尼羅河的氾濫，展開一年的農耕。',
     fact:'天狼星身邊藏著一顆白矮星伴星「天狼星 B」：只有地球大小，質量卻接近太陽——它的物質一茶匙就重達數噸。' },
   { id:'betelgeuse', off:[-76,-46], name:'參宿四', en:'Betelgeuse', kind:'star', hue:'#ffa566',
-    pos:sp.clone().add(V3(-.85, .42, .8)), kicker:'紅超巨星 ・ 距離約 550 光年',
+    pos:sp.clone().add(V3(-.85, .42, .8)), kicker:'紅超巨星 ・ 距離地球約 550 光年',
     title:'一顆隨時可能爆炸的垂死巨星',
     desc:'獵戶座肩膀上那顆醒目的橘紅色亮星，是一顆膨脹到極限的紅超巨星。如果把它放到太陽的位置，它的表面將一路吞沒到木星的軌道。',
     fact:'參宿四已進入生命末期，「隨時」可能以超新星爆發，屆時白天也看得見它。不過天文學的「隨時」——意思是未來十萬年內。' },
   { id:'carina', off:[0,18], name:'船底座星雲', en:'Carina Nebula', kind:'nebula', hue:'#ff8d6e',
-    pos:sp.clone().add(V3(-2.6, -.12, 2.0)), kicker:'發射星雲 ・ 距離 7,500 光年',
+    pos:sp.clone().add(V3(-2.6, -.12, 2.0)), kicker:'發射星雲 ・ 距離地球 7,500 光年',
     title:'南天最狂野的恆星風暴之地',
     desc:'比獵戶座大星雲更巨大、更明亮的恆星誕生場，住著銀河系最不穩定的巨星之一「海山二」。韋伯太空望遠鏡那張著名的「宇宙懸崖」，就拍攝於此。',
     fact:'海山二在 1840 年代曾突然爆發，短暫成為全天第二亮的星，又黯淡下去——它至今仍在醞釀著最終的超新星爆發。' },
   { id:'eagle', off:[0,-20], name:'老鷹星雲', en:'Eagle Nebula · M16', kind:'nebula', hue:'#ffb070',
-    pos:sp.clone().add(V3(-3.4, .2, -1.7)), kicker:'發射星雲 ・ 距離 7,000 光年',
+    pos:sp.clone().add(V3(-3.4, .2, -1.7)), kicker:'發射星雲 ・ 距離地球 7,000 光年',
     title:'「創生之柱」的故鄉',
     desc:'哈伯太空望遠鏡最著名的照片「創生之柱」就在這裡——三根高達數光年的氣體塵埃巨柱矗立在星雲中央，內部正悄悄凝聚出一顆顆新的恆星。',
     fact:'那三根柱子，每一根都有好幾光年高——把整個太陽系放進去，小得就像柱子上的一粒灰塵。' },
   { id:'m57', off:[68,-14], name:'環狀星雲', en:'Ring Nebula · M57', kind:'nebula', hue:'#7fe3d6',
-    pos:sp.clone().add(V3(1.5, .7, 1.05)), kicker:'行星狀星雲 ・ 距離 2,300 光年',
+    pos:sp.clone().add(V3(1.5, .7, 1.05)), kicker:'行星狀星雲 ・ 距離地球 2,300 光年',
     title:'一顆恆星留給宇宙的告別煙圈',
     desc:'當一顆像太陽這樣的恆星走到生命盡頭，它會溫柔地吐出自己的外層氣體，形成一圈絢麗的彩色光環，中心只留下一顆緩緩冷卻的白矮星。',
     fact:'這就是太陽的未來。大約 50 億年後，太陽也會吐出這樣一枚光環——那將是它寫給銀河系的最後一封情書。' },
@@ -568,31 +564,31 @@ const EN = {
   orionSpur: { title:"Our street address in the Milky Way",
     desc:"The Sun doesn't live on a major arm, but on a small spur between the Sagittarius and Perseus arms \u2014 the Orion Spur. Almost every familiar bright star in our sky is a neighbor here.",
     fact:"The Orion Nebula, Sirius, Betelgeuse, Vega\u2026 nearly every star you can name shares this little spur with us." },
-  m42: { kicker:"Emission nebula \u30fb 1,344 light-years",
+  m42: { kicker:"Emission nebula \u30fb 1,344 light-years from Earth",
     title:"The most magnificent stellar nursery in our sky",
     desc:"Visible to the naked eye below Orion's Belt, this glowing haze is a vast delivery room where thousands of stars are being born, lit in pink and teal by its hot newborns.",
     fact:"At its heart lies the Trapezium, a group of stars only a few hundred thousand years old \u2014 newborns by stellar standards." },
-  m45: { kicker:"Open cluster \u30fb 444 light-years",
+  m45: { kicker:"Open cluster \u30fb 444 light-years from Earth",
     title:"A handful of sapphires in the winter night",
     desc:"Seven (actually over a thousand) young blue-white stars wrapped in a veil of pale blue stardust. From ancient Greece to Japan (Subaru), every civilization has fallen for them.",
     fact:"That dreamy blue veil isn't their birth cloud \u2014 the cluster is simply passing through a patch of interstellar dust that scatters their light blue." },
-  sirius: { kicker:"Star \u30fb 8.6 light-years",
+  sirius: { kicker:"Star \u30fb 8.6 light-years from Earth",
     title:"The brightest star in the entire night sky",
     desc:"Sirius is a blue-white star larger and hotter than the Sun. Ancient Egyptians timed the Nile's flood \u2014 and their whole year \u2014 by its dawn rising.",
     fact:"Beside it hides Sirius B, a white dwarf the size of Earth but nearly the Sun's mass \u2014 a teaspoon of it weighs tons." },
-  betelgeuse: { kicker:"Red supergiant \u30fb ~550 light-years",
+  betelgeuse: { kicker:"Red supergiant \u30fb ~550 light-years from Earth",
     title:"A dying giant that could explode at any time",
     desc:"The striking orange star on Orion's shoulder is a red supergiant swollen to its limit. Placed where the Sun is, its surface would swallow Jupiter's orbit.",
     fact:"Betelgeuse could go supernova \"any time now\" \u2014 bright enough to see in daylight. In astronomy, \"any time\" means within the next 100,000 years." },
-  carina: { kicker:"Emission nebula \u30fb 7,500 light-years",
+  carina: { kicker:"Emission nebula \u30fb 7,500 light-years from Earth",
     title:"The wildest star-storm country in the southern sky",
     desc:"Bigger and brighter than Orion's nursery, and home to Eta Carinae, one of the most unstable giants known. Webb's famous \"Cosmic Cliffs\" was photographed here.",
     fact:"In the 1840s Eta Carinae flared to become the second-brightest star in the sky, then faded \u2014 it is still brewing its final supernova." },
-  eagle: { kicker:"Emission nebula \u30fb 7,000 light-years",
+  eagle: { kicker:"Emission nebula \u30fb 7,000 light-years from Earth",
     title:"Home of the Pillars of Creation",
     desc:"Hubble's most famous photograph was taken here \u2014 three towering columns of gas and dust, light-years tall, quietly condensing new stars within.",
     fact:"Each pillar is several light-years high \u2014 drop the entire Solar System in and it would be a speck of dust on the column." },
-  m57: { kicker:"Planetary nebula \u30fb 2,300 light-years",
+  m57: { kicker:"Planetary nebula \u30fb 2,300 light-years from Earth",
     title:"A star's farewell smoke ring to the universe",
     desc:"When a Sun-like star reaches its end, it gently exhales its outer layers into a ring of glowing color, leaving a slowly cooling white dwarf at the center.",
     fact:"This is the Sun's future. In about five billion years it will blow a ring like this \u2014 its last love letter to the galaxy." },
@@ -1211,8 +1207,12 @@ const sunBody = new THREE.Mesh(
   })
 );
 solarScene.add(sunBody);
-solarScene.add(sprite(texStar, 0xffc868, 4.6, .45));   // 內層日冕
-solarScene.add(sprite(texStar, 0xff9c4a, 11, .18));    // 外層日冕
+const corona1 = sprite(texStar, 0xffc868, 4.6, .45);   // 內層日冕
+const corona2 = sprite(texStar, 0xff9c4a, 11, .18);    // 外層日冕
+solarScene.add(corona1, corona2);
+/* 地球特寫時隱藏的太陽系其他天體（避免比例與距離失真的觀感） */
+const solarExtras = [sunBody, corona1, corona2];
+function setEarthFocus(on){ solarExtras.forEach(o => o.visible = !on); }
 
 /* —— 行星 —— */
 const PLANETS = [
@@ -1238,6 +1238,7 @@ for (const [nm, dist, size, colorHex, ang] of PLANETS){
   const orbit = new THREE.Line(og, new THREE.LineBasicMaterial({
     color: 0x4a6088, transparent: true, opacity: .22, depthWrite: false }));
   solarScene.add(orbit);
+  solarExtras.push(orbit);
 
   const px = Math.cos(ang) * dist, pz = Math.sin(ang) * dist;
   if (nm === '地球'){
@@ -1299,6 +1300,7 @@ for (const [nm, dist, size, colorHex, ang] of PLANETS){
       m.add(ring);
     }
     solarScene.add(m);
+    solarExtras.push(m);
   }
 }
 const EARTH_POS = earthGroup.position.clone();
@@ -1740,6 +1742,7 @@ function leaveJourney(){
 async function returnToGalaxy(){
   await fadeTo(1, 750);
   setScene(galaxyScene);
+  setEarthFocus(false);
   camera.position.set(9, 24, 26); controls.target.set(0, 0, 0);
   camera.lookAt(controls.target);
   await fadeTo(0, 950);
@@ -1770,6 +1773,7 @@ async function runJourney(full){
   mode = 'journey'; updateModeButtons();
   journeyExit.classList.add('show');
   document.body.classList.add('journey');
+  setEarthFocus(false);
   card.classList.remove('show'); setHighlight(null); selectLabel(null); hideSel();
   if (scaleOn){ scaleOn = false; $('scaleBtn').classList.remove('on'); scaleGroup.visible = false; }
   spinTarget = 0; controls.enabled = false;
@@ -1812,6 +1816,7 @@ async function runJourney(full){
   caption(T('這就是我們的家。', 'This is home.'), 0);
   journeyExit.classList.remove('show');
   document.body.classList.remove('journey');
+  setEarthFocus(true);   /* 地球特寫：隱藏其他天體 */
   mode = 'earth'; updateModeButtons();
   controls.enabled = true; controls.target.copy(ep);
 }
@@ -1957,7 +1962,7 @@ function applyLang(){
   modeBtns.structure.textContent = U.structure;
   modeBtns.objects.textContent = U.objects;
   modeBtns.journey.textContent = U.journey;
-  $('scaleBtn').innerHTML = '<span class="dot"></span>' + U.scale;
+  $('scaleBtn').textContent = U.scale;
   journeyExit.querySelector('button').textContent = U.exit;
   document.querySelector('#titlebar p').textContent = U.sub;
   document.querySelector('#minimapWrap span').textContent = U.here;
